@@ -1,0 +1,30 @@
+{
+  "name": "solana-lp-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Solana Concentrated Liquidity (CLMM) Planner, Survivorship-Bias-Free DEX Backtester & Tokenized RWA Risk Terminal powered by CoinGecko API",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "next lint",
+    "test": "node --experimental-strip-types --test src/lib/__tests__/*.test.ts"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.468.0",
+    "next": "^15.3.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.1",
+    "tailwind-merge": "^2.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.6",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.6",
+    "typescript": "^5.8.3"
+  }
+}

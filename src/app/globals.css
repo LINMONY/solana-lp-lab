@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #edf0f3;
+  --bg-surface: #ffffff;
+  --bg-rail: #e4e8ee;
+  --bg-hover: #dae0e8;
+  --bg-inset: #f5f7fa;
+
+  --ink-primary: #11161d;
+  --ink-secondary: #3d4652;
+  --ink-muted: #4e5866;
+
+  --rule-subtle: #cfd6df;
+  --rule-medium: #b3bdcb;
+  --rule-strong: #11161d;
+
+  --accent-signal: #1d4e89;
+  --accent-signal-hover: #163c6a;
+  --accent-signal-soft: #e6eff8;
+
+  --semantic-profit: #0f6248;
+  --semantic-profit-soft: #e2f2ec;
+
+  --semantic-loss: #b31d28;
+  --semantic-loss-soft: #fbe7e9;
+
+  --semantic-warn: #9a6700;
+  --semantic-warn-soft: #f9f1df;
+
+  --semantic-bench: #475569;
+  --semantic-bench-soft: #eceff3;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--accent-signal-soft);
+  color: var(--ink-primary);
+}
+
+.font-serif-display {
+  font-family: var(--font-serif), Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp hairline architectural ledger surface (zero nested glass cards) */
+.sheet-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--rule-subtle);
+  border-radius: 3px;
+}
+
+.rail-panel {
+  background-color: var(--bg-rail);
+  border: 1px solid var(--rule-subtle);
+  border-radius: 3px;
+}
+
+/* Tactile controls (Emil Kowalski press feedback + instant focus ring) */
+.btn-tactile {
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-signal);
+  outline-offset: 2px;
+}
+
+/* Precision circular range slider (Stripe / Linear tactile craft) */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 22px;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--rule-subtle);
+  border-radius: 9999px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 15px;
+  width: 15px;
+  border-radius: 9999px;
+  background: var(--bg-surface);
+  border: 2.5px solid var(--accent-signal);
+  box-shadow: 0 1px 4px rgba(17, 22, 29, 0.22);
+  margin-top: -5.5px;
+  transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 2px 6px rgba(29, 78, 137, 0.3);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  background: var(--rule-subtle);
+  border-radius: 9999px;
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 15px;
+  width: 15px;
+  border-radius: 9999px;
+  background: var(--bg-surface);
+  border: 2.5px solid var(--accent-signal);
+  box-shadow: 0 1px 4px rgba(17, 22, 29, 0.22);
+}
+
+/* Subtle paper-toned scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rule-medium);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
